@@ -1,0 +1,155 @@
+<div class="container my-4">
+  <div class="row">
+    <!-- Formulario de Empleados -->
+    <div class="col-md-5">
+      <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+          <h5 class="mb-0">
+            {{ empleadoForm.get('_id')?.value ? 'Editar Empleado' : 'Nuevo Empleado' }}
+          </h5>
+        </div>
+        <div class="card-body">
+          <form [formGroup]="empleadoForm" (ngSubmit)="guardarEmpleado()">
+            <input type="hidden" formControlName="_id" />
+
+            <!-- Campo Nombre -->
+            <div class="mb-3">
+              <label class="form-label" for="name">Nombre</label>
+              <input
+                id="name"
+                type="text"
+                class="form-control"
+                formControlName="name"
+                placeholder="Nombre completo"
+              />
+              <div
+                *ngIf="empleadoForm.get('name')?.invalid && empleadoForm.get('name')?.touched"
+                class="text-danger mt-1"
+              >
+                <small *ngIf="empleadoForm.get('name')?.errors?.['required']"
+                  >El nombre es obligatorio.</small
+                >
+                <small *ngIf="empleadoForm.get('name')?.errors?.['minlength']"
+                  >Mínimo 3 caracteres.</small
+                >
+              </div>
+            </div>
+
+            <!-- Campo Cargo -->
+            <div class="mb-3">
+              <label class="form-label" for="position">Cargo</label>
+              <input
+                id="position"
+                type="text"
+                class="form-control"
+                formControlName="position"
+                placeholder="Ej. Desarrollador"
+              />
+              <div
+                *ngIf="
+                  empleadoForm.get('position')?.invalid && empleadoForm.get('position')?.touched
+                "
+                class="text-danger mt-1"
+              >
+                <small>El cargo es obligatorio.</small>
+              </div>
+            </div>
+
+            <!-- Campo Oficina -->
+            <div class="mb-3">
+              <label class="form-label" for="office">Oficina</label>
+              <input
+                id="office"
+                type="text"
+                class="form-control"
+                formControlName="office"
+                placeholder="Ej. Quito / Remoto"
+              />
+              <div
+                *ngIf="empleadoForm.get('office')?.invalid && empleadoForm.get('office')?.touched"
+                class="text-danger mt-1"
+              >
+                <small>La oficina es obligatoria.</small>
+              </div>
+            </div>
+
+            <!-- Campo Salario -->
+            <div class="mb-3">
+              <label class="form-label" for="salary">Salario</label>
+              <input
+                id="salary"
+                type="number"
+                class="form-control"
+                formControlName="salary"
+                placeholder="0"
+              />
+              <div
+                *ngIf="empleadoForm.get('salary')?.invalid && empleadoForm.get('salary')?.touched"
+                class="text-danger mt-1"
+              >
+                <small *ngIf="empleadoForm.get('salary')?.errors?.['required']"
+                  >El salario es obligatorio.</small
+                >
+                <small *ngIf="empleadoForm.get('salary')?.errors?.['min']"
+                  >El salario debe ser mayor a 0.</small
+                >
+              </div>
+            </div>
+
+            <!-- Botones -->
+            <div class="d-flex justify-content-between">
+              <button type="button" class="btn btn-secondary" (click)="limpiarFormulario()">
+                Limpiar
+              </button>
+              <button type="submit" class="btn btn-success">Guardar</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabla de Empleados -->
+    <div class="col-md-7">
+      <div class="card shadow-sm">
+        <div class="card-header bg-dark text-white">
+          <h5 class="mb-0">Lista de Empleados</h5>
+        </div>
+        <div class="card-body p-0">
+          <table class="table table-striped table-hover mb-0">
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Cargo</th>
+                <th>Oficina</th>
+                <th>Salario</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (empleado of empleadosService.empleados; track empleado._id) {
+                <tr>
+                  <td>{{ empleado.name }}</td>
+                  <td>{{ empleado.position }}</td>
+                  <td>{{ empleado.office }}</td>
+                  <td>${{ empleado.salary }}</td>
+                  <td>
+                    <button class="btn btn-warning btn-sm me-1" (click)="editarEmpleado(empleado)">
+                      Editar
+                    </button>
+                    <button class="btn btn-danger btn-sm" (click)="eliminarEmpleado(empleado._id)">
+                      Eliminar
+                    </button>
+                  </td>
+                </tr>
+              } @empty {
+                <tr>
+                  <td colspan="5" class="text-center py-3">No hay empleados registrados</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
